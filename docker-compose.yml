@@ -1,0 +1,12 @@
+services:
+  bug-predictor:
+    build:
+      context: .
+      dockerfile: Dockerfile.production
+    image: bug-predictor:latest
+    ports:
+      - "5000:5000"
+    environment:
+      LOG_LEVEL: INFO
+      PORT: "5000"
+    restart: unless-stopped
