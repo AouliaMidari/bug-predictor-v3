@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1b2d">
+  <meta name="description" content="Bug Predictor : priorisez les modules logiciels à risque à partir de métriques statiques.">
+  <title>Bug Predictor · Qualité logicielle</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+</head>
+<body>
+
+<!-- Icônes (sprite SVG) -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-logo" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
+  <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></symbol>
+  <symbol id="i-csv" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+  <symbol id="i-git" viewBox="0 0 24 24"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+</svg>
+
+<div class="app">
+
+  <!-- ===== Navigation latérale ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><svg class="i"><use href="#i-logo"/></svg></div>
+      <div><div class="brand-name">Bug Predictor</div><div class="brand-sub">SOFTWARE QUALITY</div></div>
+    </div>
+
+    <nav aria-label="Navigation principale">
+      <div class="nav-group">
+        <div class="nav-label">VUE D'ENSEMBLE</div>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#dashboard" data-view="dashboard"><svg class="i"><use href="#i-dashboard"/></svg>Tableau de bord</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <div class="nav-label">ANALYSER</div>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#csv" data-view="csv"><svg class="i"><use href="#i-csv"/></svg>Fichier CSV</a></li>
+          <li><a class="nav-link" href="#single" data-view="single"><svg class="i"><use href="#i-sliders"/></svg>Module individuel</a></li>
+          <li><a class="nav-link" href="#code" data-view="code"><svg class="i"><use href="#i-code"/></svg>Code Python</a></li>
+          <li><a class="nav-link" href="#git" data-view="git"><svg class="i"><use href="#i-git"/></svg>Dépôt Git</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-foot"><strong>Master IA · Génie logiciel</strong>Projet académique · 2026</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <!-- ===== Contenu ===== -->
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Ouvrir la navigation" aria-controls="sidebar" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
+      <div class="breadcrumb">Plateforme / <strong id="crumb">Tableau de bord</strong></div>
+      <div class="topbar-end"><div class="status" id="serviceStatus" data-state="pending" role="status"><span>Vérification…</span></div></div>
+    </header>
+
+    <main id="content">
+
+      <!-- ---------- Tableau de bord ---------- -->
+      <section class="view" id="view-dashboard" aria-labelledby="t-dashboard">
+        <div class="hero">
+          <h2 id="t-dashboard">Analysez. Anticipez. Priorisez.</h2>
+          <p>Repérez les modules logiciels les plus susceptibles de contenir des défauts et concentrez vos revues et vos tests là où ils auront le plus d'effet.</p>
+        </div>
+
+        <div class="choices" aria-label="Choisir un mode d'analyse">
+          <a class="choice" href="#csv"><span class="choice-icon"><svg class="i"><use href="#i-csv"/></svg></span><span><strong>Importer un CSV</strong><span class="d">Un jeu de métriques par module.</span></span><svg class="i"><use href="#i-arrow"/></svg></a>
+          <a class="choice" href="#code"><span class="choice-icon"><svg class="i"><use href="#i-code"/></svg></span><span><strong>Analyser du code Python</strong><span class="d">Coller du code, des .py ou un ZIP.</span></span><svg class="i"><use href="#i-arrow"/></svg></a>
+          <a class="choice" href="#git"><span class="choice-icon"><svg class="i"><use href="#i-git"/></svg></span><span><strong>Analyser un dépôt Git</strong><span class="d">Dépôt public GitHub ou GitLab.</span></span><svg class="i"><use href="#i-arrow"/></svg></a>
+        </div>
+
+        <section class="kpis" aria-label="Indicateurs du modèle">
+          <article class="kpi"><div class="kpi-label">Modèle actif</div><div class="kpi-value is-text" id="kpiModel">—</div><div class="kpi-note">Algorithme de prédiction</div></article>
+          <article class="kpi"><div class="kpi-label">F1-score · KC1</div><div class="kpi-value" id="kpiF1">—</div><div class="kpi-note">Évaluation externe</div></article>
+          <article class="kpi"><div class="kpi-label">ROC-AUC · KC1</div><div class="kpi-value" id="kpiAuc">—</div><div class="kpi-note">Capacité de classement</div></article>
+          <article class="kpi"><div class="kpi-label">Seuil de décision</div><div class="kpi-value" id="kpiThreshold">—</div><div class="kpi-note">Au-delà : module signalé « Bug »</div></article>
+        </section>
+
+        <div class="grid-2">
+          <section class="card" aria-labelledby="t-perf">
+            <div class="card-head"><div><h3 class="card-title" id="t-perf">Performance sur le jeu externe</h3><p class="card-sub">Mesures sur KC1 avec intervalle de confiance (zone bleutée).</p></div><span class="tag">ÉVALUATION</span></div>
+            <div class="metric-list" id="perfList"><p class="hint">Chargement…</p></div>
+            <p class="footnote">Ce sont des métriques d'évaluation, pas des garanties de résultat en production.</p>
+          </section>
+          <section class="card" aria-labelledby="t-feat">
+            <div class="card-head"><div><h3 class="card-title" id="t-feat">Variables les plus influentes</h3><p class="card-sub">Importance issue des métadonnées du modèle.</p></div><span class="tag">VARIABLES</span></div>
+            <div class="feature-list" id="featureList"><p class="hint">Chargement…</p></div>
+            <p class="footnote">L'importance décrit la contribution au modèle, pas une causalité.</p>
+          </section>
+        </div>
+
+        <section class="card" aria-labelledby="t-model">
+          <div class="card-head"><div><h3 class="card-title" id="t-model">Configuration du modèle</h3><p class="card-sub">Informations lues depuis les artefacts chargés par le serveur.</p></div><span class="tag">MODÈLE</span></div>
+          <dl class="dl" id="modelFacts"><dt>Chargement…</dt><dd></dd></dl>
+        </section>
+      </section>
+
+      <!-- ---------- CSV ---------- -->
+      <section class="view" id="view-csv" aria-labelledby="t-csv">
+        <div class="page-head"><div><div class="eyebrow">Analyser</div><h2 class="page-title" id="t-csv">Importer un jeu de métriques</h2><p class="page-desc">Chargez un fichier CSV contenant les métriques logicielles attendues par le modèle ; les modules sont classés par score de risque.</p></div></div>
+        <div class="card">
+          <div class="split">
+            <div>
+              <div class="dropzone" id="dropZone">
+                <div class="up"><svg class="i"><use href="#i-upload"/></svg></div>
+                <h3>Déposez votre fichier CSV ici</h3>
+                <p>ou sélectionnez-le depuis votre ordinateur</p>
+                <input type="file" id="csvFile" accept=".csv,text/csv" class="sr-only" aria-label="Fichier CSV">
+                <button class="btn btn-secondary" type="button" id="csvChoose">Parcourir les fichiers</button>
+                <p class="picked" id="csvPicked" aria-live="polite"></p>
+              </div>
+              <div class="actions">
+                <button class="btn" type="button" id="csvRun" disabled>Lancer l'analyse <svg class="i"><use href="#i-arrow"/></svg></button>
+                <a class="btn btn-link" href="/template"><svg class="i"><use href="#i-download"/></svg>Télécharger un CSV d'exemple</a>
+              </div>
+            </div>
+            <div class="aside">
+              <div class="aside-item"><strong>Format attendu</strong><p>Une ligne par module, avec les <span id="csvFeatureCount">21</span> métriques de l'entraînement. Les noms de colonnes doivent correspondre.</p></div>
+              <div class="aside-item"><strong>Résultat</strong><p>Score de risque, niveau (faible, moyen, élevé) et facteurs principaux pour chaque module.</p></div>
+            </div>
+          </div>
+          <div class="feedback" data-feedback></div>
+        </div>
+        <div data-results></div>
+      </section>
+
+      <!-- ---------- Module individuel ---------- -->
+      <section class="view" id="view-single" aria-labelledby="t-single">
+        <div class="page-head"><div><div class="eyebrow">Analyser</div><h2 class="page-title" id="t-single">Évaluer un module</h2><p class="page-desc">Saisissez les métriques statiques d'un module. Les valeurs doivent être positives ou nulles.</p></div></div>
+        <div class="card">
+          <div class="field-groups" id="singleFields"><p class="hint">Chargement des variables…</p></div>
+          <div class="actions">
+            <button class="btn" type="button" id="singleRun">Prédire le risque <svg class="i"><use href="#i-arrow"/></svg></button>
+            <button class="btn btn-secondary" type="button" id="singleReset">Réinitialiser</button>
+          </div>
+          <div class="feedback" data-feedback></div>
+          <div id="singleResult" hidden></div>
+        </div>
+      </section>
+
+      <!-- ---------- Code Python ---------- -->
+      <section class="view" id="view-code" aria-labelledby="t-code">
+        <div class="page-head"><div><div class="eyebrow">Analyser</div><h2 class="page-title" id="t-code">Analyser du code Python</h2><p class="page-desc">Les métriques de complexité sont extraites avec Radon pour chaque fonction, puis envoyées au modèle.</p></div></div>
+        <div class="card">
+          <div class="notice notice-warn"><svg class="i"><use href="#i-alert"/></svg><div><strong>Fonction expérimentale.</strong> Le modèle est entraîné sur des métriques NASA (C/C++). Les scores sur du code Python sont indicatifs et ne constituent pas une validation inter-langage.</div></div>
+          <label class="sr-only" for="codeInput">Code Python à analyser</label>
+          <textarea class="code-input" id="codeInput" spellcheck="false" placeholder="# Collez une ou plusieurs fonctions Python&#10;def calculate_total(items):&#10;    return sum(items)"></textarea>
+          <div class="actions">
+            <button class="btn" type="button" id="codeRun">Analyser le code collé</button>
+            <span class="hint">ou</span>
+            <input type="file" id="pyFiles" accept=".py,.zip" multiple class="sr-only" aria-label="Fichiers Python ou ZIP">
+            <button class="btn btn-secondary" type="button" id="pyChoose"><svg class="i"><use href="#i-upload"/></svg>Importer des .py ou un .zip</button>
+            <span class="hint" id="pyNames"></span>
+          </div>
+          <div class="feedback" data-feedback></div>
+        </div>
+        <div data-results></div>
+      </section>
+
+      <!-- ---------- Git ---------- -->
+      <section class="view" id="view-git" aria-labelledby="t-git">
+        <div class="page-head"><div><div class="eyebrow">Analyser</div><h2 class="page-title" id="t-git">Analyser un dépôt Git</h2><p class="page-desc">Collez le lien HTTPS d'un dépôt public GitHub ou GitLab. Le dépôt est cloné temporairement et aucun code n'est exécuté.</p></div></div>
+        <div class="card">
+          <div class="notice notice-info"><svg class="i"><use href="#i-info"/></svg><div>Limites : 200 fichiers Python et 5 Mo de code source. Analyse expérimentale : les scores servent à prioriser une revue humaine.</div></div>
+          <div class="field">
+            <label for="gitUrl">URL du dépôt</label>
+            <input class="input" id="gitUrl" type="url" placeholder="https://github.com/utilisateur/projet" autocomplete="url">
+          </div>
+          <div class="actions"><button class="btn" type="button" id="gitRun">Analyser le dépôt <svg class="i"><use href="#i-arrow"/></svg></button></div>
+          <div class="feedback" data-feedback></div>
+        </div>
+        <div data-results></div>
+      </section>
+
+      <p class="disclaimer">Bug Predictor aide à prioriser les revues et les tests. Un score élevé ne prouve pas la présence d'un bug ; un score faible ne garantit pas son absence.</p>
+    </main>
+  </div>
+</div>
+
+<!-- Gabarit commun des résultats -->
+<template id="tpl-results">
+  <section class="results" aria-label="Résultats">
+    <div class="results-head"><div class="eyebrow">Analyse terminée</div><h2 class="page-title">Résultats</h2></div>
+    <div class="stats"></div>
+    <div class="card" data-riskcard>
+      <h3 class="card-title">Répartition des niveaux de risque</h3>
+      <div class="riskbar" data-riskbar></div>
+      <div class="legend" data-legend></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><h3 class="card-title">Classement des modules</h3><p class="card-sub">Du score de risque le plus élevé au plus faible. Cliquez sur un en-tête pour trier.</p></div></div>
+      <div class="toolbar">
+        <input class="input" type="search" placeholder="Rechercher…" data-search aria-label="Rechercher dans les résultats">
+        <select class="select" data-filter aria-label="Filtrer par niveau de risque">
+          <option value="">Tous les niveaux</option><option>Élevé</option><option>Moyen</option><option>Faible</option>
+        </select>
+        <div class="toolbar-end"><button class="btn btn-secondary" type="button" data-export hidden><svg class="i"><use href="#i-download"/></svg>Exporter en CSV</button></div>
+      </div>
+      <div class="table-wrap"><table class="table"><thead></thead><tbody></tbody></table></div>
+      <p class="table-note" data-note></p>
+    </div>
+  </section>
+</template>
+
+</body>
+</html>
