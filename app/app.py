@@ -13,11 +13,11 @@ import json
 import logging
 import os
 import stat
-import zipfile
 import subprocess
 import tempfile
-from urllib.parse import urlparse
+import zipfile
 from pathlib import PurePosixPath
+from urllib.parse import urlparse
 
 import joblib
 import numpy as np
@@ -401,7 +401,7 @@ def analyze_functions(functions: list[dict]) -> list[dict]:
         raise RuntimeError(f"Le modèle n'a pas pu traiter les métriques Python ({type(exc).__name__}).") from exc
 
     rows = []
-    for function, value, explanation in zip(functions, scores, explanations):
+    for function, value, explanation in zip(functions, scores, explanations, strict=False):
         rows.append({
             "Fonction": function["name"],
             "Ligne": function["line"],
@@ -799,7 +799,6 @@ def predict_git():
             except subprocess.TimeoutExpired as exc:
                 raise UserError("Le clonage a dépassé 60 secondes. Essayez un dépôt plus petit.") from exc
             except subprocess.CalledProcessError as exc:
-                detail = (exc.stderr or "").strip().splitlines()
                 raise UserError("Impossible de cloner ce dépôt. Vérifiez qu'il est public et que le lien est correct.") from exc
 
             skip = SKIP_DIRS | {".github", ".idea", ".vscode"}
