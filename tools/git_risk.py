@@ -64,7 +64,8 @@ def collect(repo, since=None):
     if df.empty:
         return df
     df['part_fix'] = (df['fix_commits'] / df['commits']).round(2)
-    pct = lambda c: df[c].rank(pct=True)
+    def pct(c):
+        return df[c].rank(pct=True)
     df['risque_historique'] = (100 * (pct('commits') + pct('auteurs') + pct('churn') + pct('fix_commits')) / 4).round(1)
     return df.sort_values('risque_historique', ascending=False, kind='stable').reset_index(drop=True)
 
