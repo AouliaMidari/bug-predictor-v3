@@ -1,0 +1,113 @@
+{
+  "model": "Régression Logistique",
+  "threshold": 0.5139920132920499,
+  "high_risk_threshold": 0.6883123332056809,
+  "features": [
+    "loc",
+    "v(g)",
+    "ev(g)",
+    "iv(g)",
+    "n",
+    "v",
+    "l",
+    "d",
+    "i",
+    "e",
+    "b",
+    "t",
+    "lOCode",
+    "lOComment",
+    "lOBlank",
+    "locCodeAndComment",
+    "uniq_Op",
+    "uniq_Opnd",
+    "total_Op",
+    "total_Opnd",
+    "branchCount"
+  ],
+  "trained_on": "JM1 (nettoyé)",
+  "external_test": "KC1 (nettoyé)",
+  "n_train": 8756,
+  "n_test": 1191,
+  "metrics_kc1": {
+    "Precision": {
+      "value": 0.398,
+      "ci_low": 0.345,
+      "ci_high": 0.451
+    },
+    "Recall": {
+      "value": 0.365,
+      "ci_low": 0.31,
+      "ci_high": 0.419
+    },
+    "F1": {
+      "value": 0.381,
+      "ci_low": 0.33,
+      "ci_high": 0.429
+    },
+    "ROC-AUC": {
+      "value": 0.627,
+      "ci_low": 0.592,
+      "ci_high": 0.663
+    },
+    "PR-AUC": {
+      "value": 0.385,
+      "ci_low": 0.338,
+      "ci_high": 0.444
+    }
+  },
+  "cv_pr_auc_jm1": 0.428,
+  "top_features": [
+    {
+      "name": "loc",
+      "importance": 0.1306
+    },
+    {
+      "name": "lOBlank",
+      "importance": 0.0574
+    },
+    {
+      "name": "uniq_Op",
+      "importance": 0.0465
+    },
+    {
+      "name": "uniq_Opnd",
+      "importance": 0.0398
+    },
+    {
+      "name": "total_Op",
+      "importance": 0.0388
+    },
+    {
+      "name": "t",
+      "importance": 0.0158
+    },
+    {
+      "name": "branchCount",
+      "importance": 0.0129
+    },
+    {
+      "name": "iv(g)",
+      "importance": 0.0128
+    }
+  ],
+  "ranking_kc1": {
+    "top10": {
+      "precision": 0.467,
+      "recall": 0.178,
+      "lift": 1.76
+    },
+    "top20": {
+      "precision": 0.402,
+      "recall": 0.305,
+      "lift": 1.52
+    },
+    "top30": {
+      "precision": 0.374,
+      "recall": 0.425,
+      "lift": 1.42
+    },
+    "baseline_loc_recall_top20": 0.337,
+    "recall_20pct_loc_effort_aware": 0.397
+  }
+}
