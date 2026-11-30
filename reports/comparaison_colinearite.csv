@@ -1,0 +1,4 @@
+Variante,Nb métriques utilisées,PR-AUC (CV JM1),ROC-AUC (KC1),PR-AUC (KC1),P@20% (KC1),R@20% (KC1)
+LR — toutes les métriques (L2),21,0.429,0.627,0.385,0.406,0.308
+LR — métriques élaguées (L2),13,0.43,0.625,0.384,0.406,0.308
+LR — toutes les métriques (L1),16,0.428,0.627,0.383,0.397,0.302

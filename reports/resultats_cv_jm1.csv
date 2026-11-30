@@ -1,0 +1,7 @@
+Modèle,PR-AUC (CV JM1),Écart-type (plis),Meilleurs hyperparamètres
+KNN,0.436,0.033,"{'n_neighbors': 47, 'weights': 'distance'}"
+Random Forest,0.433,0.028,"{'max_depth': 12, 'max_features': 0.5, 'min_samples_leaf': 27, 'n_estimators': 187}"
+XGBoost,0.433,0.028,"{'colsample_bytree': 0.9637, 'learning_rate': 0.0241, 'max_depth': 5, 'min_child_weight': 2, 'n_estimators': 153, 'subsample': 0.8187}"
+Régression Logistique,0.428,0.034,{'C': 0.0746}
+SVM,0.418,0.028,"{'C': 21.3683, 'gamma': 0.0007}"
+Naive Bayes,0.397,0.024,{'var_smoothing': 0.0004}

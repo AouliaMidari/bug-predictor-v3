@@ -1,0 +1,5 @@
+Stratégie,PR-AUC (CV JM1),ROC-AUC (KC1),PR-AUC (KC1)
+class_weight = balanced (déployé),0.425,0.627,0.385
+Sous-échantillonnage,0.422,0.631,0.392
+SMOTE,0.425,0.623,0.391
+Aucun (sans pondération),0.425,0.629,0.387

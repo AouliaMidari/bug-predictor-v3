@@ -1,0 +1,4 @@
+Protocole,ROC-AUC,PR-AUC
+Cross-project (JM1 → KC1),0.627,0.385
+Within-project (CV 5 plis sur KC1),0.671,0.453
+Within-project (CV 5 plis sur JM1),0.7,0.425
