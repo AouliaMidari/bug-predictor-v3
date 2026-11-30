@@ -1,0 +1,25 @@
+# Environnements
+venv/
+.venv/
+env/
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Données brutes lourdes ou sous licence : à télécharger (voir README)
+# data/raw/
+# Artefacts régénérables (décommenter si vous ne voulez pas versionner le modèle)
+# models/*.joblib
