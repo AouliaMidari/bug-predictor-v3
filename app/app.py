@@ -769,22 +769,38 @@ def not_found(_exc):
     return error("Endpoint introuvable.", 404)
 
 
+@app.errorhandler(405)
+def method_not_allowed(exc):
+    response, status = error("Méthode non autorisée pour cet endpoint.", 405)
+    if getattr(exc, "valid_methods", None):
+        response.headers["Allow"] = ", ".join(sorted(exc.valid_methods))
+    return response, status
+
+
 @app.post("/predict_git")
 def predict_git():
     """Clone un dépôt public HTTPS GitHub/GitLab et analyse ses fichiers Python."""
     try:
-        payload = request.get_json(silent=True) or {}
+        payload = request.get_json(silent=True)
+        if payload is None:
+            payload = {}
+        if not isinstance(payload, dict):
+            raise UserError("Le JSON doit être un objet contenant 'url'.")
         repo_url = payload.get("url", "")
         if not isinstance(repo_url, str) or len(repo_url) > 500:
             raise UserError("URL du dépôt invalide.")
-        parsed = urlparse(repo_url.strip())
+        try:
+            parsed = urlparse(repo_url.strip())
+            explicit_port = parsed.port  # lève ValueError si le port est invalide
+        except ValueError as exc:
+            raise UserError("URL du dépôt invalide.") from exc
         allowed_hosts = {"github.com", "www.github.com", "gitlab.com", "www.gitlab.com"}
         if parsed.scheme != "https" or parsed.hostname not in allowed_hosts or not parsed.path.strip("/"):
             raise UserError("Utilisez un lien HTTPS public GitHub ou GitLab.")
-        if parsed.username or parsed.password or parsed.query or parsed.fragment:
+        if parsed.username or parsed.password or parsed.query or parsed.fragment or explicit_port is not None:
             raise UserError("Cette URL de dépôt n'est pas acceptée.")
-        if parsed.path.count("/") < 1:
-            raise UserError("Le lien doit désigner un dépôt, pas seulement un compte.")
+        if len([part for part in parsed.path.split("/") if part]) < 2:
+            raise UserError("Le lien doit désigner un dépôt (propriétaire/dépôt), pas seulement un compte.")
         with tempfile.TemporaryDirectory(prefix="bug-predictor-") as tmp:
             target = os.path.join(tmp, "repo")
             try:
@@ -809,6 +825,8 @@ def predict_git():
                 for filename in files:
                     if filename.lower().endswith(".py"):
                         full = os.path.join(root, filename)
+                        if os.path.islink(full):  # ne jamais suivre un lien vers un fichier du serveur
+                            continue
                         size = os.path.getsize(full)
                         total_bytes += size
                         paths.append(full)
