@@ -1,0 +1,31 @@
+{
+  "JM1": {
+    "lignes_brutes": 13204,
+    "anomalies_par_regle": {
+      "valeurs non entières (comptages)": 1,
+      "v(g) > loc": 17,
+      "loc < lOCode": 2
+    },
+    "lignes_apres_anomalies": 13186,
+    "doublons_supprimes": 4382,
+    "groupes_etiquettes_contradictoires": 88,
+    "lignes_propres": 8804,
+    "taux_bugs_propre": 0.2273,
+    "lignes_communes_avec_kc1_retirees": 48,
+    "lignes_finales_entrainement": 8756,
+    "taux_bugs_final": 0.2265
+  },
+  "KC1": {
+    "lignes_brutes": 2109,
+    "anomalies_par_regle": {
+      "valeurs non entières (comptages)": 1,
+      "v(g) > loc": 1,
+      "loc < lOCode": 1
+    },
+    "lignes_apres_anomalies": 2108,
+    "doublons_supprimes": 917,
+    "groupes_etiquettes_contradictoires": 20,
+    "lignes_propres": 1191,
+    "taux_bugs_propre": 0.2645
+  }
+}
