@@ -18,7 +18,7 @@ Application de prédiction des défauts logiciels à partir de métriques statiq
 ## 2\. Architecture
 
 ```text
-bug\_predictor/
+bug_predictor/
 ├── app/                 # API Flask, explications et interface
 │   ├── templates/       # index.html (structure uniquement)
 │   └── static/
@@ -77,7 +77,7 @@ python app/app.py
 
 Ouvrir ensuite [http://127.0.0.1:5000](http://127.0.0.1:5000).
 
-Le dépôt contient déjà les artefacts nécessaires au démarrage : `models/bug\_predictor.joblib`, `models/model\_info.json` et `data/sample/exemple\_kc1.csv`. Si ces fichiers sont absents ou remplacés, il faut régénérer un modèle de confiance avant de lancer l'API.
+Le dépôt contient déjà les artefacts nécessaires au démarrage : `models/bug_predictor.joblib`, `models/model_info.json` et `data/sample/exemple_kc1.csv`. Si ces fichiers sont absents ou remplacés, il faut régénérer un modèle de confiance avant de lancer l'API.
 
 ### Avec Docker
 
@@ -99,9 +99,9 @@ docker compose down
 4. Compléter le CSV en conservant les noms des 21 métriques et téléverser le fichier.
 5. Consulter le classement, les scores et les facteurs explicatifs ; exporter les résultats si nécessaire.
 
-Un fichier de démonstration est disponible dans `data/sample/exemple\_kc1.csv`.
+Un fichier de démonstration est disponible dans `data/sample/exemple_kc1.csv`.
 
-L'interface actuelle est documentée dans `app/templates/index.html`. Les routes Flask et les fonctionnalités de prédiction existantes sont conservées. Les améliorations et limites connues de cette édition sont détaillées dans [`docs/AMELIORATIONS\_V3.md`](docs/AMELIORATIONS_V3.md).
+L'interface actuelle est documentée dans `app/templates/index.html`. Les routes Flask et les fonctionnalités de prédiction existantes sont conservées. Les améliorations et limites connues de cette édition sont détaillées dans [`docs/AMELIORATIONS_V3.md`](docs/AMELIORATIONS_V3.md).
 
 ## 7\. API REST
 
@@ -113,16 +113,16 @@ L'interface actuelle est documentée dans `app/templates/index.html`. Les routes
 |`GET`|`/metrics`|Métriques enregistrées du modèle|
 |`GET`|`/template`|Téléchargement du CSV modèle|
 |`POST`|`/predict`|Prédiction à partir d'un CSV, réponse JSON|
-|`POST`|`/predict\_csv`|Prédiction et export CSV|
-|`POST`|`/predict\_one`|Prédiction d'un module envoyé en JSON|
-|`POST`|`/predict\_code`|Analyse expérimentale de fonctions Python|
-|`POST`|`/predict\_files`|Analyse expérimentale de fichiers Python/ZIP|
+|`POST`|`/predict_csv`|Prédiction et export CSV|
+|`POST`|`/predict_one`|Prédiction d'un module envoyé en JSON|
+|`POST`|`/predict_code`|Analyse expérimentale de fonctions Python|
+|`POST`|`/predict_files`|Analyse expérimentale de fichiers Python/ZIP|
 
 ### Exemple : prédiction CSV
 
 ```bash
 curl -X POST http://127.0.0.1:5000/predict \\
-  -F "file=@data/sample/exemple\_kc1.csv"
+  -F "file=@data/sample/exemple_kc1.csv"
 ```
 
 ### Exemple : prédiction individuelle
@@ -130,9 +130,9 @@ curl -X POST http://127.0.0.1:5000/predict \\
 Le dictionnaire `features` doit contenir les 21 métriques listées par `GET /info`.
 
 ```bash
-curl -X POST http://127.0.0.1:5000/predict\_one \\
+curl -X POST http://127.0.0.1:5000/predict_one \\
   -H "Content-Type: application/json" \\
-  -d '{"features":{"loc":120,"v(g)":15,"ev(g)":1,"iv(g)":15,"n":50,"v":200,"l":0.1,"d":10,"i":20,"e":2000,"b":0.07,"t":111,"lOCode":100,"lOComment":5,"lOBlank":15,"locCodeAndComment":2,"uniq\_Op":10,"uniq\_Opnd":20,"total\_Op":25,"total\_Opnd":25,"branchCount":28}}'
+  -d '{"features":{"loc":120,"v(g)":15,"ev(g)":1,"iv(g)":15,"n":50,"v":200,"l":0.1,"d":10,"i":20,"e":2000,"b":0.07,"t":111,"lOCode":100,"lOComment":5,"lOBlank":15,"locCodeAndComment":2,"uniq_Op":10,"uniq_Opnd":20,"total_Op":25,"total_Opnd":25,"branchCount":28}}'
 ```
 
 Les noms de métriques et les valeurs doivent correspondre au schéma d'entraînement. L'API renvoie des erreurs HTTP explicites lorsque le fichier ou les données ne sont pas valides.
@@ -142,24 +142,24 @@ Les noms de métriques et les valeurs doivent correspondre au schéma d'entraîn
 Les notebooks doivent être exécutés dans l'ordre. Depuis la racine :
 
 ```bash
-python tools/run\_pipeline.py
+python tools/run_pipeline.py
 ```
 
-Ordre : `01\_exploration\_preprocessing.ipynb` → `02\_model\_training.ipynb` → `03\_ranking\_evaluation.ipynb` → `04\_improvements.ipynb`.
+Ordre : `01_exploration_preprocessing.ipynb` → `02_model_training.ipynb` → `03_ranking_evaluation.ipynb` → `04_improvements.ipynb`.
 
-**Attention :** le notebook 03 enrichit les métadonnées du modèle. Une nouvelle exécution du notebook 02 peut réécrire `models/model\_info.json` ; il faut donc exécuter le pipeline complet dans l'ordre pour obtenir des résultats cohérents.
+**Attention :** le notebook 03 enrichit les métadonnées du modèle. Une nouvelle exécution du notebook 02 peut réécrire `models/model_info.json` ; il faut donc exécuter le pipeline complet dans l'ordre pour obtenir des résultats cohérents.
 
 ## 9\. Résultats disponibles
 
-Les valeurs ci-dessous sont celles enregistrées dans `models/model\_info.json` fourni avec cette version. JM1 est le jeu d'entraînement et KC1 le test externe.
+Les valeurs ci-dessous sont celles enregistrées dans `models/model_info.json` fourni avec cette version. JM1 est le jeu d'entraînement et KC1 le test externe.
 
 |Mesure sur KC1|Valeur|Intervalle de confiance 95 %|
 |-|-:|-:|
-|Précision|0,398|\[0,345 ; 0,451]|
-|Rappel|0,365|\[0,310 ; 0,419]|
-|F1|0,381|\[0,330 ; 0,429]|
-|ROC-AUC|0,627|\[0,592 ; 0,663]|
-|PR-AUC|0,385|\[0,338 ; 0,444]|
+|Précision|0,398|[0,345 ; 0,451]|
+|Rappel|0,365|[0,310 ; 0,419]|
+|F1|0,381|[0,330 ; 0,429]|
+|ROC-AUC|0,627|[0,592 ; 0,663]|
+|PR-AUC|0,385|[0,338 ; 0,444]|
 
 **Évaluation du classement sur KC1 :** Precision@10 % = 0,467 ; Recall@10 % = 0,178 ; lift@10 % = 1,76. Pour les 20 % des modules les plus risqués : Precision@20 % = 0,402 ; Recall@20 % = 0,305 ; lift@20 % = 1,52. Le rappel baseline basé sur `loc` à 20 % est 0,337 ; le rappel avec budget de 20 % des lignes de code est 0,397.
 
@@ -174,7 +174,7 @@ ruff check app src tests tools
 python -m compileall -q app src tests tools
 ```
 
-Le fichier `test\_bug\_predictor.py` à la racine est un **test d'intégration manuel** : il suppose que le serveur Flask tourne déjà sur `http://127.0.0.1:5000` et nécessite `requests` (inclus dans les dépendances de développement).
+Le fichier `test_bug_predictor.py` à la racine est un **test d'intégration manuel** : il suppose que le serveur Flask tourne déjà sur `http://127.0.0.1:5000` et nécessite `requests` (inclus dans les dépendances de développement).
 
 ## 11\. Limites et précautions
 
@@ -200,10 +200,10 @@ Le fichier `test\_bug\_predictor.py` à la racine est un **test d'intégration m
 
 ## 13\. Livrables académiques et pilotage Agile
 
-* Rapport complet : [`Rapport\_Bug\_Predictor.pdf`](Rapport_Bug_Predictor.pdf)
-* Source modifiable LaTeX : [`Rapport\_Bug\_Predictor.tex`](Rapport_Bug_Predictor.tex)
-* Organisation Scrum, Product Backlog, MoSCoW, estimation T-shirt, sprints, DoR/DoD : [`docs/PLAN\_AGILE\_SCRUM.md`](docs/PLAN_AGILE_SCRUM.md)
-* État réel des vérifications exécutées pendant la préparation de l'archive : [`docs/ETAT\_VALIDATION.md`](docs/ETAT_VALIDATION.md)
+* Rapport complet : [`Rapport_Bug_Predictor.pdf`](Rapport_Bug_Predictor.pdf)
+* Source modifiable LaTeX : [`Rapport_Bug_Predictor.tex`](Rapport_Bug_Predictor.tex)
+* Organisation Scrum, Product Backlog, MoSCoW, estimation T-shirt, sprints, DoR/DoD : [`docs/PLAN_AGILE_SCRUM.md`](docs/PLAN_AGILE_SCRUM.md)
+* État réel des vérifications exécutées pendant la préparation de l'archive : [`docs/ETAT_VALIDATION.md`](docs/ETAT_VALIDATION.md)
 
 **À compléter avant remise :** identité de l'université, département, noms des étudiants, encadrant, contributions individuelles et captures d'écran réelles. Le rapport ne prétend pas que pytest a réussi : la collecte des tests a été bloquée dans l'environnement d'examen par l'absence de Flask. Réexécuter la suite avec `requirements-dev.txt` sur la machine de développement.
 
@@ -219,11 +219,11 @@ Le fichier `test\_bug\_predictor.py` à la racine est un **test d'intégration m
 
 ## Aperçu de l'interface
 
-!\[Tableau de bord](docs/captures/dashboard.png)
+![Tableau de bord](docs/captures/dashboard.png)
 
-!\[Import d'un fichier CSV](docs/captures/csv\_1.png)
+![Import d'un fichier CSV](docs/captures/csv_1.png)
 
-!\[Résultat de l'analyse CSV](docs/captures/csv\_result.png)
+![Résultat de l'analyse CSV](docs/captures/csv_result.png)
 
-!\[Analyse de code Python](docs/captures/analyse\_code.png)
+![Analyse de code Python](docs/captures/analyse_code.png)
 
