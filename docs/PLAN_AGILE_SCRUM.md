@@ -95,3 +95,14 @@ Un item est terminé lorsque :
 ## 10. Indicateurs de pilotage
 
 Suivre au minimum : stories terminées / engagées, tests passés / total, couverture (si mesurée), défauts ouverts, durée de traitement d'un CSV de référence, reproductibilité du pipeline et écart entre performances de validation et test externe.
+
+
+
+
+## Rôles Scrum
+
+| Rôle | Personne | Mission |
+|---|---|---|
+| Product Owner | Aoulia MIDARI | Exprime les besoins, priorise le backlog, valide l'interface |
+| Scrum Master | Noura Rifafi | Anime les points d'équipe, suit l'avancement, veille à la qualité (tests et CI) |
+| Équipe de développement | Aoulia, Noura, Lamiae | Réalise les sprints, chacune sur son périmètre |
